@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: Arial, sans-serif;
+    }
+
+    .page {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    .card {
+        position: relative;
+        z-index: 2;
+        background: white;
+        padding: 40px;
+        border-radius: 25px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        max-width: 90%;
+    }
+
+    h1 {
+        color: #e63946;
+        margin-bottom: 15px;
+    }
+
+    h2 {
+        color: #555;
+        margin-bottom: 20px;
+    }
+
+    button {
+        padding: 12px 30px;
+        font-size: 18px;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        margin: 10px;
+    }
+
+    #yes {
+        background: #e63946;
+        color: white;
+    }
+
+    #no {
+        background: #adb5bd;
+        position: absolute;
+    }
+
+    /* hearts */
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        transform: rotate(45deg);
+        animation: float 6s linear infinite;
+        opacity: 0.7;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: "";
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: red;
+        border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: -10px; top: 0; }
+
+    @keyframes float {
+        0% { transform: translateY(100vh) rotate(45deg); opacity: 0; }
+        50% { opacity: 0.8; }
+        100% { transform: translateY(-10vh) rotate(45deg); opacity: 0; }
+    }
+
+    /* photo */
+    .main-photo {
+        width: 260px;
+        border-radius: 25px;
+        margin-top: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+
+    iframe {
+        position: fixed;
+        width: 0;
+        height: 0;
+        border: 0;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Music (plays across all pages) -->
+<iframe 
+src="https://www.youtube.com/embed/Z4hQG6r6K6A?autoplay=1&loop=1&playlist=Z4hQG6r6K6A">
+</iframe>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+    <div class="card">
+        <h1>Saboua 💕<br>Will you be my Valentine?</h1>
+        <button id="yes">Yes ❤️</button>
+        <button id="no">No 💔</button>
+    </div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2">
+    <div class="card">
+        <h1>تم 😍💖</h1>
+        <h2>يلا نسوي ديت نبيع بي العالم 🌍💕</h2>
+
+        <img src="photo.jpg" class="main-photo">
+    </div>
+</div>
+
+<script>
+    // No button moves
+    const noBtn = document.getElementById("no");
+    noBtn.addEventListener("mouseover", () => {
+        noBtn.style.left = Math.random() * (window.innerWidth - 100) + "px";
+        noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
+    });
+
+    // Yes -> page 2
+    document.getElementById("yes").addEventListener("click", () => {
+        document.getElementById("page1").classList.add("hidden");
+        document.getElementById("page2").classList.remove("hidden");
+    });
+
+    // hearts
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 7000);
+    }
+
+    setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
